@@ -26,6 +26,10 @@ namespace WhatsappBusiness.CloudApi.Webhook
 		[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 		public string Details { get; set; }
 
+        [JsonPropertyName("error_data")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public ErrorData ErrorData { get; set; }
+
         [JsonPropertyName("title")]
         public string Title { get; set; }
 

@@ -1192,6 +1192,26 @@ namespace WhatsappBusiness.CloudApi.Interfaces
         SharedWABAResponse GetSharedWABAList(string businessId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Retrieves a granular business integration system user token for a business shared with a Multi-Partner Solution.
+        /// </summary>
+        /// <param name="solutionId">Multi-Partner Solution ID.</param>
+        /// <param name="businessId">Customer business ID shared with the solution.</param>
+        /// <param name="cloudApiConfig">Cloud API configuration containing the authorization token.</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>The access token and its Unix expiration timestamp.</returns>
+        Task<WhatsAppBusinessSolutionAccessTokenResponse> GetSolutionAccessTokenAsync(string solutionId, string businessId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Retrieves a granular business integration system user token for a business shared with a Multi-Partner Solution.
+        /// </summary>
+        /// <param name="solutionId">Multi-Partner Solution ID.</param>
+        /// <param name="businessId">Customer business ID shared with the solution.</param>
+        /// <param name="cloudApiConfig">Cloud API configuration containing the authorization token.</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>The access token and its Unix expiration timestamp.</returns>
+        WhatsAppBusinessSolutionAccessTokenResponse GetSolutionAccessToken(string solutionId, string businessId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Get detailed WhatsApp Business Account information by WABA ID
         /// </summary>
         /// <param name="whatsAppBusinessAccountId">WhatsApp Business Account ID</param>
@@ -1347,6 +1367,7 @@ namespace WhatsappBusiness.CloudApi.Interfaces
         /// <param name="dimensions">List of breakdowns you would like to apply to your metrics. If you send an empty list, we return results without any breakdowns.</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <returns>ConversationAnalyticsResponse</returns>
+        [Obsolete("Meta deprecated conversation_analytics as of November 1, 2026. Use GetPricingAnalyticMetrics instead.")]
         ConversationAnalyticsResponse GetConversationAnalyticMetrics(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? metricTypes = null, List<string>? conversationTypes = null, List<string>? conversationDirections = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
 
         /// <summary>
@@ -1363,7 +1384,44 @@ namespace WhatsappBusiness.CloudApi.Interfaces
         /// <param name="dimensions">List of breakdowns you would like to apply to your metrics. If you send an empty list, we return results without any breakdowns.</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <returns>ConversationAnalyticsResponse</returns>
+        [Obsolete("Meta deprecated conversation_analytics as of November 1, 2026. Use GetPricingAnalyticMetricsAsync instead.")]
         Task<ConversationAnalyticsResponse> GetConversationAnalyticMetricsAsync(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? metricTypes = null, List<string>? conversationTypes = null, List<string>? conversationDirections = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Retrieves message pricing analytics for a WhatsApp Business Account.
+        /// </summary>
+        /// <param name="whatsAppBusinessAccountId">WhatsApp Business Account ID.</param>
+        /// <param name="startDate">Inclusive start of the reporting period.</param>
+        /// <param name="endDate">End of the reporting period.</param>
+        /// <param name="granularity">DAILY, HALF_HOUR, or MONTHLY.</param>
+        /// <param name="phoneNumbers">Optional phone number filters.</param>
+        /// <param name="countryCodes">Optional two-letter country code filters.</param>
+        /// <param name="metricTypes">Optional COST or VOLUME metrics.</param>
+        /// <param name="pricingTypes">Optional pricing type filters.</param>
+        /// <param name="pricingCategories">Optional pricing category filters.</param>
+        /// <param name="dimensions">Optional COUNTRY, PHONE, PRICING_CATEGORY, PRICING_TYPE, or TIER breakdowns.</param>
+        /// <param name="cloudApiConfig">Cloud API configuration.</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>Pricing analytics results.</returns>
+        PricingAnalyticsResponse GetPricingAnalyticMetrics(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? countryCodes = null, List<string>? metricTypes = null, List<string>? pricingTypes = null, List<string>? pricingCategories = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Retrieves message pricing analytics for a WhatsApp Business Account.
+        /// </summary>
+        /// <param name="whatsAppBusinessAccountId">WhatsApp Business Account ID.</param>
+        /// <param name="startDate">Inclusive start of the reporting period.</param>
+        /// <param name="endDate">End of the reporting period.</param>
+        /// <param name="granularity">DAILY, HALF_HOUR, or MONTHLY.</param>
+        /// <param name="phoneNumbers">Optional phone number filters.</param>
+        /// <param name="countryCodes">Optional two-letter country code filters.</param>
+        /// <param name="metricTypes">Optional COST or VOLUME metrics.</param>
+        /// <param name="pricingTypes">Optional pricing type filters.</param>
+        /// <param name="pricingCategories">Optional pricing category filters.</param>
+        /// <param name="dimensions">Optional COUNTRY, PHONE, PRICING_CATEGORY, PRICING_TYPE, or TIER breakdowns.</param>
+        /// <param name="cloudApiConfig">Cloud API configuration.</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>Pricing analytics results.</returns>
+        Task<PricingAnalyticsResponse> GetPricingAnalyticMetricsAsync(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? countryCodes = null, List<string>? metricTypes = null, List<string>? pricingTypes = null, List<string>? pricingCategories = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
         #endregion
 
         #region QR Code Message

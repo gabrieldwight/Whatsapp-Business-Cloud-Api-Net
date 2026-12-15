@@ -1161,6 +1161,7 @@ namespace WhatsappBusiness.CloudApi
 		/// <param name="dimensions">List of breakdowns you would like to apply to your metrics. If you send an empty list, we return results without any breakdowns.</param>
 		/// <param name="cancellationToken">Cancellation token</param>
 		/// <returns>ConversationAnalyticsResponse</returns>
+		[Obsolete("Meta deprecated conversation_analytics as of November 1, 2026. Use GetPricingAnalyticMetrics instead.")]
 		public virtual ConversationAnalyticsResponse GetConversationAnalyticMetrics(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? metricTypes = null, List<string>? conversationTypes = null, List<string>? conversationDirections = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
         {
             if (cloudApiConfig is not null)
@@ -1228,6 +1229,7 @@ namespace WhatsappBusiness.CloudApi
         /// <param name="dimensions">List of breakdowns you would like to apply to your metrics. If you send an empty list, we return results without any breakdowns.</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <returns>ConversationAnalyticsResponse</returns>
+        [Obsolete("Meta deprecated conversation_analytics as of November 1, 2026. Use GetPricingAnalyticMetricsAsync instead.")]
         public virtual async Task<ConversationAnalyticsResponse> GetConversationAnalyticMetricsAsync(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? metricTypes = null, List<string>? conversationTypes = null, List<string>? conversationDirections = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
         {
             if (cloudApiConfig is not null)
@@ -1279,6 +1281,45 @@ namespace WhatsappBusiness.CloudApi
 			formattedWhatsAppEndpoint = conversationAnalyticUrlBuilder.ToString();
 
             return await WhatsAppBusinessGetAsync<ConversationAnalyticsResponse>(formattedWhatsAppEndpoint, cancellationToken, isHeaderAccessTokenProvided: false);
+        }
+
+        public virtual PricingAnalyticsResponse GetPricingAnalyticMetrics(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? countryCodes = null, List<string>? metricTypes = null, List<string>? pricingTypes = null, List<string>? pricingCategories = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            return GetPricingAnalyticMetricsAsync(
+                whatsAppBusinessAccountId,
+                startDate,
+                endDate,
+                granularity,
+                phoneNumbers,
+                countryCodes,
+                metricTypes,
+                pricingTypes,
+                pricingCategories,
+                dimensions,
+                cloudApiConfig,
+                cancellationToken).GetAwaiter().GetResult();
+        }
+
+        public virtual async Task<PricingAnalyticsResponse> GetPricingAnalyticMetricsAsync(string whatsAppBusinessAccountId, DateTime startDate, DateTime endDate, string granularity, List<string>? phoneNumbers = null, List<string>? countryCodes = null, List<string>? metricTypes = null, List<string>? pricingTypes = null, List<string>? pricingCategories = null, List<string>? dimensions = null, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            if (cloudApiConfig is not null)
+            {
+                _whatsAppConfig = cloudApiConfig;
+            }
+
+            var endpointBuilder = new StringBuilder(WhatsAppBusinessRequestEndpoint.PricingAnalyticsAccountMetrics);
+            endpointBuilder.Replace("{{WABA-ID}}", Uri.EscapeDataString(whatsAppBusinessAccountId));
+            endpointBuilder.Replace("{{start-date}}", new DateTimeOffset(startDate).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture));
+            endpointBuilder.Replace("{{end-date}}", new DateTimeOffset(endDate).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture));
+            endpointBuilder.Replace("{{granularity}}", Uri.EscapeDataString(granularity));
+            endpointBuilder.Append($".phone_numbers({JsonSerializer.Serialize(phoneNumbers ?? new List<string>())})");
+            endpointBuilder.Append($".country_codes({JsonSerializer.Serialize(countryCodes ?? new List<string>())})");
+            endpointBuilder.Append($".metric_types({JsonSerializer.Serialize(metricTypes ?? new List<string>())})");
+            endpointBuilder.Append($".pricing_types({JsonSerializer.Serialize(pricingTypes ?? new List<string>())})");
+            endpointBuilder.Append($".pricing_categories({JsonSerializer.Serialize(pricingCategories ?? new List<string>())})");
+            endpointBuilder.Append($".dimensions({JsonSerializer.Serialize(dimensions ?? new List<string>())})");
+
+            return await WhatsAppBusinessGetAsync<PricingAnalyticsResponse>(endpointBuilder.ToString(), cancellationToken);
         }
 
         public virtual ConversationalComponentResponse GetConversationalMessage(WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
@@ -1611,6 +1652,25 @@ namespace WhatsappBusiness.CloudApi
 
             var formattedWhatsAppEndpoint = WhatsAppBusinessRequestEndpoint.GetListSharedWABA.Replace("{{Business-ID}}", businessId);
             return WhatsAppBusinessGetAsync<SharedWABAResponse>(formattedWhatsAppEndpoint, cancellationToken).GetAwaiter().GetResult();
+        }
+
+        public virtual WhatsAppBusinessSolutionAccessTokenResponse GetSolutionAccessToken(string solutionId, string businessId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            return GetSolutionAccessTokenAsync(solutionId, businessId, cloudApiConfig, cancellationToken).GetAwaiter().GetResult();
+        }
+
+        public virtual async Task<WhatsAppBusinessSolutionAccessTokenResponse> GetSolutionAccessTokenAsync(string solutionId, string businessId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            if (cloudApiConfig is not null)
+            {
+                _whatsAppConfig = cloudApiConfig;
+            }
+
+            var formattedWhatsAppEndpoint = WhatsAppBusinessRequestEndpoint.GetSolutionAccessToken
+                .Replace("{{Solution-ID}}", Uri.EscapeDataString(solutionId))
+                .Replace("{{Business-ID}}", Uri.EscapeDataString(businessId));
+
+            return await WhatsAppBusinessGetAsync<WhatsAppBusinessSolutionAccessTokenResponse>(formattedWhatsAppEndpoint, cancellationToken);
         }
 
         /// <summary>

@@ -73,7 +73,7 @@ public class GenericStatus : IGenericStatus
 	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	public virtual string RecipientUserId { get; set; }
 
-	[JsonPropertyName("parent_recipient_user_id")]
+	[JsonPropertyName("recipient_parent_user_id")]
 	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	public virtual string ParentRecipientUserId { get; set; }
 
@@ -120,6 +120,10 @@ public class Pricing
 
 	[JsonPropertyName("type")]
 	public string Type { get; set; }
+
+	[JsonPropertyName("subtype")]
+	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	public string Subtype { get; set; }
 }
 
 public class Conversation
