@@ -60,6 +60,14 @@ namespace WhatsappBusiness.CloudApi.Webhook
         [JsonPropertyName("recipient_id")]
         public string RecipientId { get; set; }
 
+        [JsonPropertyName("recipient_user_id")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string RecipientUserId { get; set; }
+
+        [JsonPropertyName("recipient_parent_user_id")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string RecipientParentUserId { get; set; }
+
         [JsonPropertyName("errors")]
         public List<UserFailedMessageError> Errors { get; set; }
     }

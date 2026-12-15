@@ -59,6 +59,14 @@ namespace WhatsappBusiness.CloudApi.Webhook
         [JsonPropertyName("recipient_id")]
         public string RecipientId { get; set; }
 
+        [JsonPropertyName("recipient_user_id")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? RecipientUserId { get; set; }
+
+        [JsonPropertyName("recipient_parent_user_id")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? RecipientParentUserId { get; set; }
+
         [JsonPropertyName("recipient_type")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? RecipientType { get; set; }
@@ -120,6 +128,10 @@ namespace WhatsappBusiness.CloudApi.Webhook
 		[JsonPropertyName("type")]
 		[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 		public string Type { get; set; }
+
+		[JsonPropertyName("subtype")]
+		[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+		public string? Subtype { get; set; }
 	}
 
 	public class FailedMessageError

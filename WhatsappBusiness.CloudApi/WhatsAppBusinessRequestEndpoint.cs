@@ -131,6 +131,8 @@ namespace WhatsappBusiness.CloudApi
 
         public static string GetListSharedWABA { get; private set; } = "{{Business-ID}}/client_whatsapp_business_accounts";
 
+        public static string GetSolutionAccessToken { get; private set; } = "{{Solution-ID}}/access_token?business_id={{Business-ID}}";
+
         /// <summary>
         /// Get WhatsApp Business Account details directly by WABA ID with additional fields
         /// </summary>
@@ -162,6 +164,8 @@ namespace WhatsappBusiness.CloudApi
         /// You can use the analytics and conversation_analytics fields to get metrics about messages and conversations associated with your WhatsApp Business Account (WABA). Specifically, you can get the number of messages sent and delivered as well as conversation and cost information for a given period.
         /// </summary>
         public static string ConversationAnalyticsAccountMetrics { get; private set; } = "{{WABA-ID}}?fields=conversation_analytics.start({{start-date}}).end({{end-date}}).granularity({{granularity}})";
+
+        public static string PricingAnalyticsAccountMetrics { get; private set; } = "{{WABA-ID}}?fields=pricing_analytics.start({{start-date}}).end({{end-date}}).granularity({{granularity}})";
 
         public static string CreateQRCodeMessage { get; private set; } = "{{Phone-Number-ID}}/message_qrdls";
 

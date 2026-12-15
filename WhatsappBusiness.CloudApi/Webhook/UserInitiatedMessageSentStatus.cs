@@ -62,6 +62,14 @@ namespace WhatsappBusiness.CloudApi.Webhook
         [JsonPropertyName("recipient_id")]
         public string RecipientId { get; set; }
 
+        [JsonPropertyName("recipient_user_id")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string RecipientUserId { get; set; }
+
+        [JsonPropertyName("recipient_parent_user_id")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string RecipientParentUserId { get; set; }
+
         [JsonPropertyName("status")]
         public string Status { get; set; }
 
@@ -103,5 +111,13 @@ namespace WhatsappBusiness.CloudApi.Webhook
 
         [JsonPropertyName("category")]
         public string Category { get; set; }
+
+        [JsonPropertyName("type")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string Type { get; set; }
+
+        [JsonPropertyName("subtype")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string Subtype { get; set; }
     }
 }
