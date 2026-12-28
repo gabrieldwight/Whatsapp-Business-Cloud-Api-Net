@@ -187,6 +187,16 @@ namespace WhatsappBusiness.CloudApi
 
         public static string CreateTemplateMessage { get; private set; } = "{{WABA-ID}}/message_templates";
 
+        public static string GetTemplateGroups { get; private set; } = "{{WABA-ID}}/template_groups";
+
+        public static string CreateTemplateGroup { get; private set; } = "{{WABA-ID}}/template_groups";
+
+        public static string GetTemplateGroup { get; private set; } = "{{TEMPLATE-GROUP-ID}}";
+
+        public static string UpdateTemplateGroup { get; private set; } = "{{TEMPLATE-GROUP-ID}}";
+
+        public static string DeleteTemplateGroup { get; private set; } = "{{TEMPLATE-GROUP-ID}}";
+
         public static string DeleteTemplateMessage { get; private set; } = "{{WABA-ID}}/message_templates?hsm_id={{HSM_ID}}&name={{NAME}}";
 
         public static string SetConversationAutomation { get; private set; } = "{{Phone-Number-ID}}/conversational_automation";

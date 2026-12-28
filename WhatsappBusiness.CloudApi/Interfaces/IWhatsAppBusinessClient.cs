@@ -18,6 +18,7 @@ using WhatsappBusiness.CloudApi.PhoneNumbers.Requests;
 using WhatsappBusiness.CloudApi.Registration.Requests;
 using WhatsappBusiness.CloudApi.Response;
 using WhatsappBusiness.CloudApi.Templates;
+using WhatsappBusiness.CloudApi.TemplateGroups.Requests;
 using WhatsappBusiness.CloudApi.TwoStepVerification.Requests;
 
 namespace WhatsappBusiness.CloudApi.Interfaces
@@ -1614,6 +1615,26 @@ namespace WhatsappBusiness.CloudApi.Interfaces
 		/// <param name="cancellationToken">Cancellation token</param>
 		/// <returns>TemplateResponse</returns>
 		TemplateResponse GetAllTemplates(string whatsAppBusinessAccountId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, string pagingUrl = null, CancellationToken cancellationToken = default);
+
+		Task<CreateTemplateGroupResponse> CreateTemplateGroupAsync(string whatsAppBusinessAccountId, CreateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+		CreateTemplateGroupResponse CreateTemplateGroup(string whatsAppBusinessAccountId, CreateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+		Task<TemplateGroupListResponse> GetTemplateGroupsAsync(string whatsAppBusinessAccountId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, string pagingUrl = null, CancellationToken cancellationToken = default);
+
+		TemplateGroupListResponse GetTemplateGroups(string whatsAppBusinessAccountId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, string pagingUrl = null, CancellationToken cancellationToken = default);
+
+		Task<TemplateGroupResponse> GetTemplateGroupAsync(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+		TemplateGroupResponse GetTemplateGroup(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+		Task<BaseSuccessResponse> UpdateTemplateGroupAsync(string templateGroupId, UpdateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+		BaseSuccessResponse UpdateTemplateGroup(string templateGroupId, UpdateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+		Task<BaseSuccessResponse> DeleteTemplateGroupAsync(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
+
+		BaseSuccessResponse DeleteTemplateGroup(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Edit Message Template for update

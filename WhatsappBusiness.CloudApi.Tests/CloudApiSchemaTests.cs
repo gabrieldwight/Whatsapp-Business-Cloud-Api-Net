@@ -12,6 +12,7 @@ using WhatsappBusiness.CloudApi.Media.Requests;
 using WhatsappBusiness.CloudApi.Messages.Requests;
 using WhatsappBusiness.CloudApi.PhoneNumbers.Requests;
 using WhatsappBusiness.CloudApi.Response;
+using WhatsappBusiness.CloudApi.TemplateGroups.Requests;
 using WhatsappBusiness.CloudApi.Webhook;
 using Xunit;
 
@@ -308,6 +309,69 @@ namespace WhatsappBusiness.CloudApi.Tests
             Assert.Equal("stop", preference.Value);
             Assert.Equal(1731705721, preference.Timestamp);
             Assert.Null(preference.UserId);
+        }
+
+        [Fact]
+        public async Task TemplateGroupOperationsUseDocumentedPathsAndPayloads()
+        {
+            var handler = new RecordingHandler("{\"id\":\"group-id\",\"success\":true}");
+            using (var httpClient = new HttpClient(handler)
+            {
+                BaseAddress = new System.Uri("https://graph.facebook.com/v27.0/")
+            })
+            {
+                var client = new WhatsAppBusinessClient(
+                    httpClient,
+                    new WhatsAppBusinessCloudApiConfig { AccessToken = "test-token" });
+
+                await client.CreateTemplateGroupAsync("waba-id", new CreateTemplateGroupRequest
+                {
+                    Name = "Black Friday",
+                    Description = "Black Friday templates",
+                    WhatsAppBusinessTemplates = new List<string> { "1945418102598215" }
+                });
+                await client.GetTemplateGroupsAsync("waba-id");
+                await client.GetTemplateGroupAsync("group-id");
+                await client.UpdateTemplateGroupAsync("group-id", new UpdateTemplateGroupRequest
+                {
+                    Name = "Updated name",
+                    AddTemplates = new List<string> { "844006344365270" },
+                    RemoveTemplates = new List<string> { "1035843174854974" }
+                });
+                await client.DeleteTemplateGroupAsync("group-id");
+            }
+
+            Assert.Equal("/v27.0/waba-id/template_groups", handler.RequestUris[0].AbsolutePath);
+            Assert.Equal(HttpMethod.Post, handler.RequestMethods[0]);
+            Assert.Contains("\"name\":\"Black Friday\"", handler.RequestBodies[0]);
+            Assert.Contains("\"whatsapp_business_templates\":[\"1945418102598215\"]", handler.RequestBodies[0]);
+
+            Assert.Equal("/v27.0/waba-id/template_groups", handler.RequestUris[1].AbsolutePath);
+            Assert.Equal(HttpMethod.Get, handler.RequestMethods[1]);
+            Assert.Equal("/v27.0/group-id", handler.RequestUris[2].AbsolutePath);
+            Assert.Equal(HttpMethod.Get, handler.RequestMethods[2]);
+
+            Assert.Equal("/v27.0/group-id", handler.RequestUris[3].AbsolutePath);
+            Assert.Equal(HttpMethod.Post, handler.RequestMethods[3]);
+            Assert.Contains("\"add_templates\":[\"844006344365270\"]", handler.RequestBodies[3]);
+            Assert.Contains("\"remove_templates\":[\"1035843174854974\"]", handler.RequestBodies[3]);
+
+            Assert.Equal("/v27.0/group-id", handler.RequestUris[4].AbsolutePath);
+            Assert.Equal(HttpMethod.Delete, handler.RequestMethods[4]);
+            Assert.All(handler.AuthorizationHeaders, header => Assert.Equal("Bearer test-token", header));
+        }
+
+        [Fact]
+        public void TemplateGroupResponseDeserializesGroupAndTemplates()
+        {
+            const string json = "{\"id\":\"group-id\",\"name\":\"Black Friday\",\"description\":\"Campaign\",\"creation_time\":\"2025-01-06T23:05:12+0000\",\"update_time\":\"2025-01-07T23:05:12+0000\",\"whatsapp_business_account\":{\"id\":\"waba-id\",\"name\":\"Lucky Shrub\",\"currency\":\"USD\",\"timezone_id\":\"1\",\"message_template_namespace\":\"namespace\"},\"whatsapp_business_templates\":{\"data\":[{\"name\":\"promotion\",\"language\":\"en_US\",\"status\":\"APPROVED\",\"category\":\"MARKETING\",\"id\":\"1945418102598215\"}],\"paging\":{\"cursors\":{\"before\":\"before\",\"after\":\"after\"}}}}";
+
+            var response = JsonSerializer.Deserialize<TemplateGroupResponse>(json);
+
+            Assert.Equal("group-id", response.Id);
+            Assert.Equal("waba-id", response.Waba.Id);
+            Assert.Equal("promotion", response.Templates.Data[0].Name);
+            Assert.Equal("after", response.Templates.Paging.Cursors.After);
         }
 
         [Fact]
