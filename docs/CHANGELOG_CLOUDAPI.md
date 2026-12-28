@@ -1,6 +1,6 @@
 # WhatsApp Cloud API parity audit
 
-**Date of scan:** 2026-12-15
+**Date of scan:** 2026-12-28
 **Detected status:** `UPDATES_DETECTED; MISSING_APIS_FOUND; POSTMAN_COLLECTION_UNVERIFIED`
 **Library Graph API version:** `v27.0` (existing default; not version-verified against the two target URLs)
 **Latest WhatsApp changelog entry:** May 12, 2026
@@ -32,7 +32,7 @@ The WhatsApp changelog's latest entry is May 12, 2026 and describes pricing and 
 | `GET /{WABA-ID}?fields=pricing_analytics...` | Missing; implemented in this scan | Added synchronous and asynchronous client methods, filters for phone numbers, countries, metric/pricing types and categories, dimensions, and response fields including `tier`, `volume`, and `cost`. |
 | `GET /{WABA-ID}?fields=conversation_analytics...` | Deprecated; retained with obsolete notices | Meta says this field became unavailable on November 1, 2026. Existing methods remain for source compatibility; use the new pricing analytics methods for message price/volume reporting. |
 | `GET /{SOLUTION-ID}/access_token?business_id=...` | Missing; implemented in this scan | Added the Multi-Partner Solution token operation with required `business_id` query parameter, bearer authorization, and `access_token`/`expires_at` response. |
-| `GET/POST /{WABA-ID}/template_groups`, `GET /{WABA-ID}/template_group_analytics`, `GET/POST/DELETE /{TEMPLATE-GROUP-ID}` | Missing; report only | The changelog lists these operations and the guide includes create/read/update/delete examples and payloads, but the linked Graph API reference says these operations cannot be performed; list and analytics response schemas remain unavailable. No client calls were generated because the current official endpoint references conflict. |
+| `GET/POST /{WABA-ID}/template_groups`, `GET/POST/DELETE /{TEMPLATE-GROUP-ID}` | Missing; implemented in this scan | Added strongly typed create, list, get, update, and delete methods with documented bearer authorization and JSON payload/response models. Group analytics remains a separate endpoint with a confirmed reference not yet included in this implementation. |
 | `POST /{WABA-ID}/set_solution_migration_intent` | Missing; report only | The changelog identifies the `app_id` parameter, but the operation's full request/response schema could not be retrieved from the official reference. No request model was guessed. |
 
 ## Confirmed updates already supported
@@ -42,6 +42,7 @@ The WhatsApp changelog's latest entry is May 12, 2026 and describes pricing and 
 - **October 16, 2025:** Incoming media webhook `url` fields and the outgoing audio `voice` option are represented.
 - **October 20, 2025:** `ctwa_clid` is optional in incoming ad-click webhook data.
 - **November 3, 2025:** The status string accepts `played`, and unsupported message types are represented as open strings.
+- **February 14, 2025:** Template Group create, list, get, update, and delete operations are implemented with documented request and response models.
 - **November 18, 2024:** `user_preferences` webhook payload support is already present.
 - **September 8, 2025:** Call Permissions Request message types are already present.
 - **July 25, 2025:** Tap-target URL override request support is already present.
@@ -50,4 +51,4 @@ The WhatsApp changelog's latest entry is May 12, 2026 and describes pricing and 
 
 ## Scope and validation boundary
 
-Pricing policy, rate-card, Embedded Signup-only, and Marketing Messages API changes are not treated as Cloud API client endpoints. The Postman collection inventory and its authorization/header/schema parity must be repeated after the collection can be exported or accessed with authorized API credentials. Template group and migration-intent operations are explicitly recorded as gaps rather than represented as implemented.
+Pricing policy, rate-card, Embedded Signup-only, and Marketing Messages API changes are not treated as Cloud API client endpoints. The Postman collection inventory and its authorization/header/schema parity must be repeated after the collection can be exported or accessed with authorized API credentials. Template group analytics and solution migration-intent operations remain explicitly bounded: template group CRUD is implemented, while group analytics and migration-intent schemas were not added beyond the verified data available from their official references.

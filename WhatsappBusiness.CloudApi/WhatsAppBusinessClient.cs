@@ -32,6 +32,7 @@ using WhatsappBusiness.CloudApi.PhoneNumbers.Requests;
 using WhatsappBusiness.CloudApi.Registration.Requests;
 using WhatsappBusiness.CloudApi.Response;
 using WhatsappBusiness.CloudApi.Templates;
+using WhatsappBusiness.CloudApi.TemplateGroups.Requests;
 using WhatsappBusiness.CloudApi.TwoStepVerification.Requests;
 
 namespace WhatsappBusiness.CloudApi
@@ -2014,6 +2015,101 @@ namespace WhatsappBusiness.CloudApi
             {
 				return WhatsAppBusinessGetAsync<TemplateResponse>(pagingUrl, cancellationToken).GetAwaiter().GetResult();
 			}
+        }
+
+        public virtual async Task<CreateTemplateGroupResponse> CreateTemplateGroupAsync(string whatsAppBusinessAccountId, CreateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            if (cloudApiConfig is not null)
+            {
+                _whatsAppConfig = cloudApiConfig;
+            }
+
+            var formattedWhatsAppEndpoint = WhatsAppBusinessRequestEndpoint.CreateTemplateGroup
+                .Replace("{{WABA-ID}}", Uri.EscapeDataString(whatsAppBusinessAccountId));
+
+            return await WhatsAppBusinessPostAsync<CreateTemplateGroupResponse>(request, formattedWhatsAppEndpoint, cancellationToken);
+        }
+
+        public virtual CreateTemplateGroupResponse CreateTemplateGroup(string whatsAppBusinessAccountId, CreateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            return CreateTemplateGroupAsync(whatsAppBusinessAccountId, request, cloudApiConfig, cancellationToken).GetAwaiter().GetResult();
+        }
+
+        public virtual async Task<TemplateGroupListResponse> GetTemplateGroupsAsync(string whatsAppBusinessAccountId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, string pagingUrl = null, CancellationToken cancellationToken = default)
+        {
+            if (cloudApiConfig is not null)
+            {
+                _whatsAppConfig = cloudApiConfig;
+            }
+
+            if (!string.IsNullOrWhiteSpace(pagingUrl))
+            {
+                return await WhatsAppBusinessGetAsync<TemplateGroupListResponse>(pagingUrl, cancellationToken);
+            }
+
+            var formattedWhatsAppEndpoint = WhatsAppBusinessRequestEndpoint.GetTemplateGroups
+                .Replace("{{WABA-ID}}", Uri.EscapeDataString(whatsAppBusinessAccountId));
+
+            return await WhatsAppBusinessGetAsync<TemplateGroupListResponse>(formattedWhatsAppEndpoint, cancellationToken);
+        }
+
+        public virtual TemplateGroupListResponse GetTemplateGroups(string whatsAppBusinessAccountId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, string pagingUrl = null, CancellationToken cancellationToken = default)
+        {
+            return GetTemplateGroupsAsync(whatsAppBusinessAccountId, cloudApiConfig, pagingUrl, cancellationToken).GetAwaiter().GetResult();
+        }
+
+        public virtual async Task<TemplateGroupResponse> GetTemplateGroupAsync(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            if (cloudApiConfig is not null)
+            {
+                _whatsAppConfig = cloudApiConfig;
+            }
+
+            var formattedWhatsAppEndpoint = WhatsAppBusinessRequestEndpoint.GetTemplateGroup
+                .Replace("{{TEMPLATE-GROUP-ID}}", Uri.EscapeDataString(templateGroupId));
+
+            return await WhatsAppBusinessGetAsync<TemplateGroupResponse>(formattedWhatsAppEndpoint, cancellationToken);
+        }
+
+        public virtual TemplateGroupResponse GetTemplateGroup(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            return GetTemplateGroupAsync(templateGroupId, cloudApiConfig, cancellationToken).GetAwaiter().GetResult();
+        }
+
+        public virtual async Task<BaseSuccessResponse> UpdateTemplateGroupAsync(string templateGroupId, UpdateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            if (cloudApiConfig is not null)
+            {
+                _whatsAppConfig = cloudApiConfig;
+            }
+
+            var formattedWhatsAppEndpoint = WhatsAppBusinessRequestEndpoint.UpdateTemplateGroup
+                .Replace("{{TEMPLATE-GROUP-ID}}", Uri.EscapeDataString(templateGroupId));
+
+            return await WhatsAppBusinessPostAsync<BaseSuccessResponse>(request, formattedWhatsAppEndpoint, cancellationToken);
+        }
+
+        public virtual BaseSuccessResponse UpdateTemplateGroup(string templateGroupId, UpdateTemplateGroupRequest request, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            return UpdateTemplateGroupAsync(templateGroupId, request, cloudApiConfig, cancellationToken).GetAwaiter().GetResult();
+        }
+
+        public virtual async Task<BaseSuccessResponse> DeleteTemplateGroupAsync(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            if (cloudApiConfig is not null)
+            {
+                _whatsAppConfig = cloudApiConfig;
+            }
+
+            var formattedWhatsAppEndpoint = WhatsAppBusinessRequestEndpoint.DeleteTemplateGroup
+                .Replace("{{TEMPLATE-GROUP-ID}}", Uri.EscapeDataString(templateGroupId));
+
+            return await WhatsAppBusinessDeleteAsync<BaseSuccessResponse>(formattedWhatsAppEndpoint, cancellationToken);
+        }
+
+        public virtual BaseSuccessResponse DeleteTemplateGroup(string templateGroupId, WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, CancellationToken cancellationToken = default)
+        {
+            return DeleteTemplateGroupAsync(templateGroupId, cloudApiConfig, cancellationToken).GetAwaiter().GetResult();
         }
 
         public virtual async Task<TemplateResponse> GetTemplateLibraryAsync(WhatsAppBusinessCloudApiConfig? cloudApiConfig = null, string pagingUrl = null, CancellationToken cancellationToken = default)
